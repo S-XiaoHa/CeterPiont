@@ -1,0 +1,22 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug CenterPoint Train",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/tools/train.py",
+            "console": "integratedTerminal",
+            "justMyCode": false, // 设置为 false 以便进入 det3d 源码断点
+            "args": [
+                "configs/nusc/voxelnet/nusc_centerpoint_voxelnet_0075voxel_fix_bn_z.py",
+                // "--resume_from","work_dirs/custom_no_aug/epoch_10.pth",
+                "--work_dir", "work_dirs/custom_no_aug2" // 指定输出目录
+            ],
+            "env": {
+                "CUDA_VISIBLE_DEVICES": "0", // 强制只用第 0 张显卡进行 debug
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        }
+    ]
+}
